@@ -1,0 +1,320 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Official Sinister Development FiveM resource documentation"><title>Sinister Development | Documentation</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body><header><button id="menu" aria-label="Toggle navigation">☰</button><a class="brand" href="#home"><span class="mark">S</span><span>SINISTER DEVELOPMENT<small>DOCUMENTATION</small></span></a><div class="actions"><button id="theme" aria-label="Toggle theme">◐</button><a href="https://github.com/sinisteronedev/sinister-docs">GitHub ↗</a></div></header><div class="layout"><nav id="nav"><label for="search">Search documentation</label><input id="search" type="search" placeholder="Search pages…"><div id="results" hidden></div><section><h3>Getting started</h3><a href="#home">Documentation home</a></section><section><h3>Sin-Moonshine</h3><a href="#moon-overview">Overview & features</a><a href="#moon-install">Installation</a><a href="#moon-config">Configuration</a><a href="#moon-player">Player guide</a><a href="#moon-police">Police & effects</a><a href="#moon-help">Troubleshooting & changelog</a></section><section><h3>Sin-Core</h3><a href="#core-overview">Overview & modules</a><a href="#core-install">Installation</a><a href="#core-config">Configuration & permissions</a><a href="#core-admin">Commands & tickets</a><a href="#core-logs">Admin audit logs</a><a href="#core-help">Testing & changelog</a></section></nav><main id="main" tabindex="-1"><article id="home" data-title="Documentation home" data-group="Getting started" ><div class="hero"><span class="eyebrow">OFFICIAL RESOURCE DOCUMENTATION</span><h1>Built for better<br><em>roleplay.</em></h1><p>Installation guides, configuration references and player documentation for Sinister Development FiveM resources.</p><a class="primary" href="#moon-overview">Explore resources →</a></div><div class="cards"><a href="#moon-overview"><small>QBCORE · OX</small><h2>Sin-Moonshine</h2><p>Persistent production and immersive roleplay mechanics.</p><span>v0.3.0 · Development →</span></a><a href="#core-overview"><small>QBCORE · DISCORD</small><h2>Sin-Core</h2><p>Administration, tickets, queues and server management.</p><span>v3.0.1 · Beta →</span></a></div><aside class="notice">Both resources require live server testing before production deployment. Source repositories remain private.</aside></article><article id="moon-overview" data-title="Overview &amp; features" data-group="Sin-Moonshine" hidden><div class="crumb">Sin-Moonshine / Overview & features</div><h1>Overview & features</h1><div class="version">v0.3.0 · Development</div><h3 id="overview">Overview</h3>
+<p>Sin-Moonshine is a configurable QBCore roleplay resource designed to introduce a multi-stage moonshine production economy. Players gather resources, purchase equipment, assemble their own stills, manage fermentation, select burner settings and collect finished products. Law enforcement can dismantle illicit operations through a dedicated demolition interaction.</p>
+<p>The resource combines a modern browser-based interface, persistent equipment, inventory integration and immersive environmental effects. All recipes, proof values and consumption effects are fictional gameplay mechanics.</p>
+<h3 id="key-features">Key features</h3>
+<div class='tablewrap'><table><thead><tr><th>System</th><th>Description</th></tr></thead><tbody>
+<tr><td>Modern NUI</td><td>Dark-themed interface for supplies, assembly, fermentation and production management.</td></tr>
+<tr><td>Resource gathering</td><td>Configurable apple, corn and well-water collection locations.</td></tr>
+<tr><td>Supply store</td><td>Purchase still components, fuel, jars and production supplies.</td></tr>
+<tr><td>Player placement</td><td>Position and rotate still kits and mesh buckets in the game world.</td></tr>
+<tr><td>Equipment assembly</td><td>Install five individual components before production becomes available.</td></tr>
+<tr><td>Fermentation</td><td>Randomized, persistent corn and apple mesh production timers.</td></tr>
+<tr><td>Propane management</td><td>Heat-dependent fuel consumption and recoverable empty tanks.</td></tr>
+<tr><td>Production</td><td>Six finished products with different batch durations and yields.</td></tr>
+<tr><td>Consumption</td><td>Temporary intoxication and distinct consequences for Heads.</td></tr>
+<tr><td>Police demolition</td><td>Configurable on-duty law enforcement hammer interaction.</td></tr>
+<tr><td>Environmental effects</td><td>Smoke, flame particles and flickering orange lighting during production.</td></tr>
+<tr><td>Database persistence</td><td>Station positions, ownership, installed components, fuel and active batches survive restarts.</td></tr>
+</tbody></table></div></article><article id="moon-install" data-title="Installation" data-group="Sin-Moonshine" hidden><div class="crumb">Sin-Moonshine / Installation</div><h1>Installation</h1><div class="version">v0.3.0 · Development</div><h3 id="installation">Installation</h3>
+<h4 id="requirements">Requirements</h4>
+<ul>
+<li>FiveM server with OneSync</li>
+<li><code>qb-core</code></li>
+<li><code>ox_inventory</code> or a compatible inventory implementation</li>
+<li><code>ox_target</code></li>
+<li><code>ox_lib</code></li>
+<li><code>oxmysql</code></li>
+</ul>
+<h4 id="setup">Setup</h4>
+<ol>
+<li>Place the <code>sin-moonshine</code> folder in your server resources directory.</li>
+<li>Merge the entries in <code>install/items.lua</code> into <code>ox_inventory/data/items.lua</code>. Check for existing item definitions before merging.</li>
+<li>Copy the PNGs from <code>install/images/</code> into <code>ox_inventory/web/images/</code> or your inventory's equivalent directory.</li>
+<li>Run <code>install/schema.sql</code> if necessary. The resource also attempts to create its table on startup, so the database account must have the appropriate permissions.</li>
+<li>Configure gathering locations, shop location and gameplay settings in <code>config.lua</code>.</li>
+<li>Optionally add <code>purified_water</code> to your regular qb-shops product lists.</li>
+<li>Start the resource after its dependencies and test in a staging environment.</li>
+</ol>
+<div class="codebox"><button class="copy">Copy</button><pre><code>ensure oxmysql
+ensure ox_lib
+ensure qb-core
+ensure ox_target
+ensure ox_inventory
+ensure sin-moonshine</code></pre></div>
+<h4 id="resource-structure">Resource structure</h4>
+<div class="codebox"><button class="copy">Copy</button><pre><code>sin-moonshine/
+├── fxmanifest.lua
+├── config.lua
+├── client.lua
+├── server.lua
+├── html/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── install/
+│   ├── items.lua
+│   ├── schema.sql
+│   └── images/
+└── README.md</code></pre></div></article><article id="moon-config" data-title="Configuration" data-group="Sin-Moonshine" hidden><div class="crumb">Sin-Moonshine / Configuration</div><h1>Configuration</h1><div class="version">v0.3.0 · Development</div><h3 id="configuration-reference">Configuration reference</h3>
+<div class='tablewrap'><table><thead><tr><th>Setting</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>Config.Parts</code></td><td>Required assembly components</td></tr>
+<tr><td><code>Config.Models</code></td><td>Still and bucket prop models</td></tr>
+<tr><td><code>Config.MeshSeconds</code></td><td>Fermentation duration range</td></tr>
+<tr><td><code>Config.Heat</code></td><td>Batch durations, yields and target fuel usage</td></tr>
+<tr><td><code>Config.Ingredients</code></td><td>In-game ingredient quantities</td></tr>
+<tr><td><code>Config.Harvest</code></td><td>Gathering coordinates and labels</td></tr>
+<tr><td><code>Config.Shop</code></td><td>Supply store location</td></tr>
+<tr><td><code>Config.Prices</code></td><td>Supply store prices</td></tr>
+<tr><td><code>Config.MaxStations</code></td><td>Maximum stations per owner</td></tr>
+<tr><td><code>Config.PoliceDestroy</code></td><td>Authorized jobs, duty, duration and interaction distance</td></tr>
+<tr><td><code>Config.StillEffects</code></td><td>Particle assets, offsets, render range and intensity</td></tr>
+</tbody></table></div></article><article id="moon-player" data-title="Player guide" data-group="Sin-Moonshine" hidden><div class="crumb">Sin-Moonshine / Player guide</div><h1>Player guide</h1><div class="version">v0.3.0 · Development</div><h3 id="01-gathering-and-supplies">01 — Gathering and supplies</h3>
+<div class='tablewrap'><table><thead><tr><th>Item</th><th>Source</th></tr></thead><tbody>
+<tr><td>Apples</td><td>Apple gathering location</td></tr>
+<tr><td>Corn</td><td>Corn harvesting location</td></tr>
+<tr><td>Well Water</td><td>Water collection location</td></tr>
+<tr><td>Purified Water</td><td>Included supply store or configured regular shops</td></tr>
+<tr><td>Yeast and Sugar</td><td>Supply store</td></tr>
+<tr><td>Still Kit and components</td><td>Supply store</td></tr>
+<tr><td>Propane, Mason jars and mesh bucket</td><td>Supply store</td></tr>
+</tbody></table></div>
+<p>Harvest coordinates, shop coordinates, prices and ingredient quantities can be adjusted in <code>config.lua</code>.</p>
+<h3 id="02-still-assembly">02 — Still assembly</h3>
+<p>Use the <code>still_kit</code> inventory item to activate placement mode.</p>
+<div class='tablewrap'><table><thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+<tr><td>Movement</td><td>Position the placement preview</td></tr>
+<tr><td>Left / Right arrows</td><td>Rotate equipment</td></tr>
+<tr><td>E</td><td>Confirm placement</td></tr>
+<tr><td>Backspace</td><td>Cancel placement</td></tr>
+</tbody></table></div>
+<p>Once placed, interact with the still through <strong>ox_target</strong> and install each required component:</p>
+<ul>
+<li>Kettle — <code>kettle</code></li>
+<li>Still Cap — <code>still_cap</code></li>
+<li>Lyme Arm — <code>lyme_arm</code></li>
+<li>Condenser — <code>condenser</code></li>
+<li>Propane Burner — <code>propane_burner</code></li>
+</ul>
+<p>Install a full propane tank separately. Normal station management is restricted to the owner. The default station limit is six per character, including stills and buckets.</p>
+<h3 id="03-inventory-and-fuel-management">03 — Inventory and fuel management</h3>
+<div class='tablewrap'><table><thead><tr><th>Item</th><th>Inventory ID</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>Mason Jar Case</td><td><code>masonjar_case</code></td><td>Non-stackable; use to receive 20 jars</td></tr>
+<tr><td>Mason Jar</td><td><code>masonjar</code></td><td>Stackable</td></tr>
+<tr><td>Full Propane Tank</td><td><code>propanetank</code></td><td>Non-stackable; installed in still</td></tr>
+<tr><td>Empty Propane Tank</td><td><code>propanetank_empty</code></td><td>Non-stackable; recovered from depleted still</td></tr>
+<tr><td>Mesh Bucket</td><td><code>mesh_bucket</code></td><td>Non-stackable; placeable station</td></tr>
+</tbody></table></div>
+<h4 id="propane-lifespan">Propane lifespan</h4>
+<div class='tablewrap'><table><thead><tr><th>Burner setting</th><th>Approximate batches per full tank</th></tr></thead><tbody>
+<tr><td>Low</td><td>6–7</td></tr>
+<tr><td>Medium</td><td>4–5</td></tr>
+<tr><td>High</td><td>2–3</td></tr>
+</tbody></table></div>
+<p>Fuel is managed using a shared 420-unit budget, with randomized consumption for each batch. Mixed burner settings alter the total number of uses. The current implementation permits a final partial fuel charge. Remove the empty tank before installing a replacement.</p>
+<h3 id="04-mesh-production">04 — Mesh production</h3>
+<p>Place a mesh bucket separately from the still. Choose a fictional in-game recipe from the bucket interface and collect the resulting mesh when the fermentation timer expires.</p>
+<div class='tablewrap'><table><thead><tr><th>Recipe</th><th>Required game inventory items</th><th>Output</th><th>Duration</th></tr></thead><tbody>
+<tr><td>Corn Mesh</td><td>Corn, yeast, sugar, well or purified water</td><td><code>corn_mesh</code></td><td>30–60 min</td></tr>
+<tr><td>Apple Mesh</td><td>Apple, yeast, sugar, well or purified water</td><td><code>apple_mesh</code></td><td>30–60 min</td></tr>
+</tbody></table></div>
+<p>Timers use elapsed server time and persist across restarts.</p>
+<h3 id="05-moonshine-production">05 — Moonshine production</h3>
+<p>After assembling and fueling the still, select the mesh type and burner setting. Supply the necessary in-game mesh and jars, then collect the completed batch.</p>
+<div class='tablewrap'><table><thead><tr><th>Mesh</th><th>Heat</th><th>Finished product</th><th>Duration</th><th>Yield</th></tr></thead><tbody>
+<tr><td>Corn</td><td>Low</td><td>White Lightning 60 Proof</td><td>3–4 hours</td><td>15–20 jars</td></tr>
+<tr><td>Corn</td><td>Medium</td><td>White Lightning 120 Proof</td><td>2–3 hours</td><td>15–20 jars</td></tr>
+<tr><td>Corn</td><td>High</td><td>White Lightning Heads</td><td>1 hour</td><td>5–10 jars</td></tr>
+<tr><td>Apple</td><td>Low</td><td>Apple Pie 60 Proof</td><td>3–4 hours</td><td>15–20 jars</td></tr>
+<tr><td>Apple</td><td>Medium</td><td>Apple Pie 120 Proof</td><td>2–3 hours</td><td>15–20 jars</td></tr>
+<tr><td>Apple</td><td>High</td><td>Apple Pie Heads</td><td>1 hour</td><td>5–10 jars</td></tr>
+</tbody></table></div>
+<h3 id="06-consumption-effects">06 — Consumption effects</h3>
+<div class='tablewrap'><table><thead><tr><th>Product class</th><th>In-game effect</th></tr></thead><tbody>
+<tr><td>60 Proof</td><td>Intoxicated movement, screen effects and lighter camera shake for 60 seconds.</td></tr>
+<tr><td>120 Proof</td><td>Intoxicated movement, screen effects and stronger camera shake for 120 seconds.</td></tr>
+<tr><td>Heads</td><td>Intoxication followed by character death after approximately 20 seconds while connected.</td></tr>
+</tbody></table></div>
+<p>Heads consequences are not currently persisted across disconnects or server restarts. Validate compatibility with your ambulance and death system.</p></article><article id="moon-police" data-title="Police &amp; effects" data-group="Sin-Moonshine" hidden><div class="crumb">Sin-Moonshine / Police & effects</div><h1>Police & effects</h1><div class="version">v0.3.0 · Development</div><h3 id="07-law-enforcement">07 — Law enforcement</h3>
+<p>Authorized officers can permanently destroy a still through <strong>ox_target → Destroy still with hammer</strong>.</p>
+<ul>
+<li>Default authorized job: <code>police</code>.</li>
+<li>On-duty status required by default.</li>
+<li>Hammer equipped on the client; inventory possession checked on the server.</li>
+<li>Five-second cancellable demolition animation.</li>
+<li>Server-side job, distance, possession and elapsed-time validation.</li>
+<li>Permanent database removal of the still, installed components, fuel and batch contents.</li>
+<li>Server console logging of officer citizen ID, still ID and owner.</li>
+</ul>
+<p>The current interaction does not require physical hammer-hit detection. Additional law enforcement jobs and demolition settings can be configured.</p>
+<h3 id="08-fire-smoke-and-lighting">08 — Fire, smoke and lighting</h3>
+<p>Active production renders smoke/steam, flame particles and a flickering orange light. Nearby clients independently render effects based on the active station state.</p>
+<div class='tablewrap'><table><thead><tr><th>Heat</th><th>Relative particle scale</th></tr></thead><tbody>
+<tr><td>Low</td><td>0.55</td></tr>
+<tr><td>Medium</td><td>0.85</td></tr>
+<tr><td>High</td><td>1.20</td></tr>
+</tbody></table></div>
+<p>Effects stop when production finishes, the still is demolished, the station streams out of range or the resource stops. Flames are cosmetic and do not create actual fire damage. Particle names, offsets, range and scale are configurable.</p></article><article id="moon-help" data-title="Troubleshooting &amp; changelog" data-group="Sin-Moonshine" hidden><div class="crumb">Sin-Moonshine / Troubleshooting & changelog</div><h1>Troubleshooting & changelog</h1><div class="version">v0.3.0 · Development</div><h3 id="startup-errors">Startup errors</h3>
+<p>If server.lua reports an unfinished string and ox_lib reports a missing sin-moonshine:list callback, install the corrected development version (commit 901f1f8 or later), then restart the resource. Check the first server error before troubleshooting callbacks.</p>
+<h3 id="items-not-working">Items not working</h3>
+<p>Confirm your QBCore-compatible ox_inventory bridge, OX item definitions, resource folder name and dependency startup order. Copy PNG files into ox_inventory/web/images/. Check client and server consoles.</p>
+<h3 id="development-and-verification">Development and verification</h3>
+<p><strong>Current version: 0.3.0 — OX migration (development)</strong></p>
+<p>JavaScript syntax was checked during initial packaging. The OX migration and resource have not yet been verified inside a running FiveM server.</p>
+<p>Before production deployment, test inventory compatibility, placement coordinates, stock prop models, particle placement, hammer animation, ambulance integration, reconnect behavior and concurrent access. Stock GTA props are temporary stand-ins for custom still models; assembled stills cannot currently be dismantled by their owners. Unassembled kits and idle buckets can be picked up. Harvesting does not yet include custom animations. Inventory and database updates are not a single atomic transaction; a crash or database failure may require reconciliation.</p>
+<h3 id="changelog">Changelog</h3>
+<h4 id="v0-3-0-ox-compatibility">v0.3.0 — OX compatibility</h4>
+<ul>
+<li>Migrated inventory operations and item definitions to ox_inventory.</li>
+<li>Migrated gathering, shop and station interactions to ox_target.</li>
+<li>Added ox_lib initialization, notifications and server callbacks.</li>
+<li>Preserved QBCore character identity, cash and police jobs, existing NUI and database schema.</li>
+<li>Requires an ox_inventory distribution/bridge compatible with your QBCore installation (stock releases may support Qbox rather than classic QBCore). Configure and test the bridge before starting the resource.</li>
+<li>Merge the OX item entries, not the previous QB item definitions. Keep the resource folder named sin-moonshine for item exports. Use the standard OX weapon ID WEAPON_HAMMER.</li>
+<li>OX migration has not been tested in a running server; test all usable items, placement, callbacks, inventory capacity, police demolition and restart persistence.</li>
+</ul>
+<h4 id="v0-2-0">v0.2.0</h4>
+<ul>
+<li>Added police-only hammer demolition.</li>
+<li>Added configurable law enforcement permissions and validation.</li>
+<li>Added smoke, flame particles and dynamic burner lighting.</li>
+<li>Added demolition logging and effect cleanup.</li>
+</ul>
+<h4 id="v0-1-0">v0.1.0</h4>
+<ul>
+<li>Initial QBCore moonshine production resource.</li>
+<li>Player-placeable stations, assembly, gathering and supply shop.</li>
+<li>Fermentation, heat-based production and propane management.</li>
+<li>Persistent station data, consumption effects and NUI.</li>
+</ul>
+<hr>
+<p><strong>SINISTER DEVELOPMENT</strong></p>
+<p><em>Built for immersive FiveM roleplay.</em></p></article><article id="core-overview" data-title="Overview &amp; modules" data-group="Sin-Core" hidden><div class="crumb">Sin-Core / Overview & modules</div><h1>Overview & modules</h1><div class="version">v3.0.1 · Beta</div><p>Sin-Core v3.0.1 Beta is a modular QBCore administration resource. Live integration testing is required.</p>
+<h3 id="advanced-administration-suite">Advanced administration suite</h3>
+<div class='tablewrap'><table><thead><tr><th>Workspace</th><th>Features</th></tr></thead><tbody>
+<tr><td>Overview</td><td>Online player, report, staff and queue statistics</td></tr>
+<tr><td>Players</td><td>Search and inspect character, job, gang, balances and inventory; bring, goto, revive, heal, freeze and spectate</td></tr>
+<tr><td>Quick actions</td><td>Noclip, god mode, invisibility, waypoint teleport and coordinates</td></tr>
+<tr><td>Economy &amp; inventory</td><td>Give, remove or set cash/bank money; give or remove inventory items</td></tr>
+<tr><td>Vehicles</td><td>Spawn, repair and delete vehicles</td></tr>
+<tr><td>Moderation</td><td>Warnings, staff notes, kicks, permanent bans and unbanning</td></tr>
+<tr><td>Support tickets</td><td>Bug, general and player reports; private chat, history and notifications</td></tr>
+<tr><td>Staff activity</td><td>Duty sessions and accumulated completed-session time</td></tr>
+<tr><td>Queue</td><td>Discord role-based priority and queue snapshots</td></tr>
+<tr><td>Resources</td><td>Allowlisted start, stop and restart actions</td></tr>
+<tr><td>World</td><td>Optional weather and fixed time controls</td></tr>
+<tr><td>Logs</td><td>Connection and administrative audit history</td></tr>
+</tbody></table></div>
+<h3 id="modules">Modules</h3>
+<div class='tablewrap'><table><thead><tr><th>Module</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>Discord</td><td>REST role lookup, shared staff levels, QBCore admin synchronization</td></tr>
+<tr><td>Admin</td><td>Discord slash command bridge, registered QBCore admin/mod command discovery</td></tr>
+<tr><td>PriorityQueue</td><td>Weighted connection queue with reservations</td></tr>
+<tr><td>Tickets</td><td>Persistent reports, conversations, notifications, mandatory closure reasons, two webhooks</td></tr>
+<tr><td>Whitelist</td><td>Optional explicit Discord role gate</td></tr>
+<tr><td>Logging</td><td>Join/leave and sin-core administrative audit records, optional webhook</td></tr>
+<tr><td>PlayerManagement</td><td>Online player warnings, notes, kicks, persistent license bans, unban command</td></tr>
+<tr><td>Announcements</td><td>Manual and configurable recurring messages</td></tr>
+<tr><td>Utilities</td><td>Restart notice (does not restart), cleanup of empty temporary vehicles registered by trusted resources</td></tr>
+<tr><td>Weather</td><td>Optional synchronized weather and fixed clock time</td></tr>
+<tr><td>Dashboard</td><td>Modern administration suite, player inspection, quick actions, economy, inventory, vehicles, bans, staff duty, queue snapshots, resource controls and audit logs</td></tr>
+</tbody></table></div>
+<p>Module flags in <code>config/main.lua</code> take effect after resource restart. Discord must remain enabled for role-protected features. Disabling Admin stops Discord bridge and QBCore ACE grants; it does not remove ticket or other module access granted by Discord roles. The separate Node bot is stopped independently. No dedicated anticheat, general transaction/death logging, dashboard configuration editor or txAdmin restart automation is included.</p></article><article id="core-install" data-title="Installation" data-group="Sin-Core" hidden><div class="crumb">Sin-Core / Installation</div><h1>Installation</h1><div class="version">v3.0.1 · Beta</div><h3 id="installation-migration">Installation / migration</h3>
+<ol>
+<li>Back up your database and old sin-core folder. Stop sin-core and its bot. Replace the folder (do not overlay older Lua files).</li>
+<li>Import <code>install.sql</code> into your QBCore MySQL/MariaDB database; tables are created if absent. Existing tickets are preserved.</li>
+<li>Configure <code>config/main.lua</code>: role IDs, priority IDs, whitelist roles, capacity and module toggles. Queue, whitelist and weather are disabled by default. Disable competing queue/weather/whitelist systems before enabling equivalents. Review existing QBCore connection handlers and bans. No automatic migration of other ban systems.</li>
+<li>Add server-only convars and ACE settings (never use setr for credentials):</li>
+</ol>
+<div class="codebox"><button class="copy">Copy</button><pre><code>set sin_discord_guild &quot;YOUR_GUILD_ID&quot;
+set sin_discord_token &quot;YOUR_BOT_TOKEN&quot;
+set sin_ticket_webhook &quot;YOUR_TICKET_LIFECYCLE_WEBHOOK&quot;
+set sin_reply_webhook &quot;YOUR_TICKET_REPLY_WEBHOOK&quot;
+set sin_log_webhook &quot;YOUR_OPTIONAL_AUDIT_WEBHOOK&quot;
+set sin_bridge_secret &quot;YOUR_LONG_RANDOM_SECRET&quot;
+add_ace resource.sin-core command.add_principal allow
+add_ace resource.sin-core command.remove_principal allow
+ensure oxmysql
+ensure qb-core
+ensure sin-core</code></pre></div>
+<ol>
+<li>Copy <code>bot/.env.example</code> to <code>bot/.env</code>, configure identical admin roles, guild, token and bridge secret. Invite bot with bot and applications.commands scopes; configure Guild Members intent if needed. Run <code>npm install</code> and <code>npm start</code> in bot (Node 22+). Keep bridge local or behind protected TLS and network restrictions. FXServer HTTP route can be publicly reachable: protect it. Never publish live secrets.</li>
+<li>Requires qb-core, oxmysql, chat and qb-ambulancejob for revive. OneSync required for vehicle cleanup. Keep gameplay resources separate.</li>
+</ol></article><article id="core-config" data-title="Configuration &amp; permissions" data-group="Sin-Core" hidden><div class="crumb">Sin-Core / Configuration & permissions</div><h1>Configuration & permissions</h1><div class="version">v3.0.1 · Beta</div><h3 id="branding">Branding</h3>
+<p>Edit <code>config/main.lua</code>:</p>
+<div class="codebox"><button class="copy">Copy</button><pre><code>Config.Branding = {
+    Name = &quot;Sin-Core&quot;,
+    Subtitle = &quot;Advanced Administration Suite&quot;,
+    Accent = &quot;#e34b57&quot;
+}</code></pre></div>
+<p>The product name, subtitle and accent apply to the NUI branding. The product name is also used for queue messages and ticket webhook sender branding. Set <code>PRODUCT_NAME</code> separately in <code>bot/.env</code> for the Discord bot command description.</p>
+<p>The developer footer is hardcoded as <strong>SINISTER DEVELOPMENT</strong>. It is not configurable through <code>Config.Branding</code>. Because this is editable source code, direct HTML edits are technically possible. Keep the resource folder named <code>sin-core</code> and preserve internal event names.</p>
+<h3 id="access-matrix">Access matrix</h3>
+<div class='tablewrap'><table><thead><tr><th>Capability</th><th>Staff</th><th>Senior Staff</th><th>Admin</th></tr></thead><tbody>
+<tr><td>View and reply to tickets</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Close tickets with reason</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Staff dashboard and duty</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Staff duty statistics</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>QBCore administration and Discord admin commands</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Player, economy, inventory, vehicle and world management</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Allowlisted resource controls</td><td>No</td><td>No</td><td>Yes</td></tr>
+</tbody></table></div>
+<h3 id="permissions">Permissions</h3>
+<p>Staff can view and respond to reports; Senior Staff and Admin can close with a reason. Admin alone has QBCore admin privileges and management actions. Role lists accept multiple role IDs. Roles cache for 30 seconds; initial verification is asynchronous and failures deny access. Remove conflicting static admin/mod/god principals if Discord should be authoritative. Standard QBCore ACE inheritance is required. Queue roles do not grant staff permissions.</p>
+<h3 id="queue-lowest-to-highest">Queue — lowest to highest</h3>
+<p>Whitelisted (10), Mudd (20), Staff (30), Baller (40), Doj (50), BCSO (60), Medical (70), Blood (80), VIP (90), Community Manager (100), Developer (110), Owner (120), Community (130). Highest matching role wins, then arrival order. No match = 0; optional whitelist independent. Validate identifiers, reservations, simultaneous arrivals and capacity under load before enabling.</p>
+<h3 id="advanced-configuration-and-compatibility">Advanced configuration and compatibility</h3>
+<ul>
+<li><code>Config.ResourceControls</code> is an explicit allowlist of noncritical resources. Its default empty list disables resource controls. The resource itself, qb-core and oxmysql are excluded.</li>
+<li>Re-import <code>install.sql</code> when upgrading to create the staff sessions table.</li>
+<li>Inventory operations depend on the installed QBCore inventory APIs. Spectating is limited to streamed players in compatible routing buckets. Validate OneSync and medical resource compatibility.</li>
+<li>Staff duty duration is persisted when sessions finish; an abrupt restart may lose an active session.</li>
+<li>Native command availability depends on the installed QBCore command registry and ACE permissions; not all commands from third-party resources are exposed.</li>
+</ul></article><article id="core-admin" data-title="Commands &amp; tickets" data-group="Sin-Core" hidden><div class="crumb">Sin-Core / Commands & tickets</div><h1>Commands & tickets</h1><div class="version">v3.0.1 · Beta</div><h3 id="commands">Commands</h3>
+<ul>
+<li><code>/report</code>: player report desk. <code>/areport</code>: staff report desk. <code>/a report</code>: set RegisterAdminChat=true only if /a unused; otherwise integrate <code>exports['sin-core']:OpenStaffReports(source)</code> in existing admin chat handler.</li>
+<li><code>/sincore</code>, <code>/adminmenu</code>, <code>F5</code>: administration dashboard; management actions are admin-only.</li>
+<li><code>/staffduty</code>: start or end a staff duty session.</li>
+<li><code>ESC</code>: close the interface.</li>
+<li><code>/sinwarn ID reason</code>, <code>/sinnote ID reason</code>, <code>/sinban ID reason</code>, <code>/sinkick ID reason</code>, <code>/sinunban license:HEX</code>: admin player management. Bans are permanent until revoked.</li>
+<li><code>/sinannounce message</code>, <code>/sinrestartnotice minutes</code>, <code>/sincleanup</code>: admin utilities. Cleanup only affects vehicles explicitly registered via server export <code>RegisterTemporaryVehicle(entity)</code>; never tag owned vehicles.</li>
+<li><code>/sinweather CLEAR</code>, <code>/sintime 12 30</code>: optional admin weather/time controls. Time is fixed until changed or resource stop.</li>
+<li>Discord <code>/sin players</code>, <code>/sin kick</code>, <code>/sin revive</code>, <code>/sin freeze</code>, <code>/sin unfreeze</code>, <code>/sin announce</code>, <code>/sin commands</code>, <code>/sin command</code>: admin role required. Native QBCore commands require linked admin online; god-only and permission mutation commands excluded. Commands outside QBCore registry not auto-exposed. Native callbacks may require additional resources or report results in-game. Fresh Discord REST role check performed on bridge requests.</li>
+</ul>
+<h3 id="ticket-webhooks">Ticket webhooks</h3>
+<p>Lifecycle: new/closed ticket details and mandatory resolution. Replies: ticket number, sender, body. Keep channels staff-only; webhooks are best effort, database is authoritative. Existing records retained.</p></article><article id="core-logs" data-title="Admin audit logs" data-group="Sin-Core" hidden><div class="crumb">Sin-Core / Admin audit logs</div><h1>Admin audit logs</h1><div class="version">v3.0.1 · Beta</div><h3 id="dedicated-admin-command-audit">Dedicated admin command audit</h3>
+<p><strong>Update: Added Admin Logs (v3.0.1 Beta).</strong></p>
+<p>Set the server-only convar in server.cfg before starting sin-core:</p>
+<div class="codebox"><button class="copy">Copy</button><pre><code>set sin_admin_command_webhook &quot;YOUR_ADMIN_COMMAND_WEBHOOK&quot;</code></pre></div>
+<p>Keep Logging enabled. Records use the existing sin_admin_audit table (action admin-command); no SQL migration is required. Each record includes actor name when online, Discord ID, server ID when available, command/action, arguments, source, explicit target when available, status and timestamp. Offline Discord administrators are identified by Discord ID. Client actions marked Submitted are not proof that the client completed the action. Webhook delivery is best effort. Restrict the channel and redact sensitive command arguments in custom integrations.</p>
+<p>Sin-core menu, Discord bridge and built-in administrative commands are instrumented directly. To capture native QBCore slash commands from chat or F8, the developer must integrate the following server-only hook in the installed qb-core/server/commands.lua command dispatcher (inside the RegisterCommand callback, after permission and required-argument checks, immediately before the existing callback invocation). Adapt variable names to the installed QBCore version. Only instrument privileged commands; do not log ordinary player commands.</p>
+<div class="codebox"><button class="copy">Copy</button><pre><code>-- In QBCore.Commands.Add's authorized RegisterCommand callback:
+local privileged = permission == 'admin' or permission == 'mod' or permission == 'god'
+if type(permission) == 'table' then
+    privileged = false
+    for _, role in pairs(permission) do
+        if role == 'admin' or role == 'mod' or role == 'god' then privileged = true end
+    end
+end
+if privileged and GetResourceState('sin-core') == 'started' then
+    pcall(function()
+        exports['sin-core']:LogQBCoreCommand(source, name, args)
+    end)
+end
+-- Keep the existing command callback invocation unchanged.</code></pre></div>
+<p>Do not add this hook to menu/Discord direct callback invocations (already logged). Third-party commands registered outside the QBCore dispatcher need separate server-side instrumentation. Test chat, F8, menu, Discord and denied commands on staging; rejected commands are not logged by this feature. Native command targets are preserved in arguments rather than guessed from numeric arguments.</p></article><article id="core-help" data-title="Testing &amp; changelog" data-group="Sin-Core" hidden><div class="crumb">Sin-Core / Testing & changelog</div><h1>Testing & changelog</h1><div class="version">v3.0.1 · Beta</div><h3 id="what-s-new-in-v3-0-1">What's new in v3.0.1</h3>
+<ul>
+<li>Fixed developer footer: <strong>SINISTER DEVELOPMENT</strong>. No configuration option or runtime branding override is provided for the footer.</li>
+<li>Product name, subtitle and accent color remain configurable.</li>
+<li>Retains the v3.0.0 advanced dashboard, searchable players, administrative actions, economy and inventory tools, vehicle tools, staff duty tracking and resource controls.</li>
+</ul>
+<h3 id="staging-acceptance-tests">Staging acceptance tests</h3>
+<ul>
+<li>Verify each module disabled/enabled, startup errors, permissions and role removal.</li>
+<li>Test ticket categories, reconnect, reply notifications, ownership, closure authorization and both webhooks.</li>
+<li>Verify all 13 priorities, equal-weight order, full-server queue, disconnects and reservation expiry; check interactions with QBCore connection handlers.</li>
+<li>Validate whitelist, ban/unban, notes and warning delivery, admin-only dashboard actions, audit logs, native Discord commands, denied requests and bridge security.</li>
+<li>Test announcements, weather conflicts and cleanup using disposable vehicles only.</li>
+</ul>
+<p>This package is source code for staging, not a certified production release. Live FXServer, Discord, MySQL and NUI testing remain required. Keep the old release available for rollback.</p>
+<h3 id="known-limitations-roadmap">Known limitations / roadmap</h3>
+<p>Temporary bans, ticket claiming and response-time statistics, persistent vehicle ownership grants, general death and transaction logging, DELETE quick-action menu, full developer entity inspection, dedicated anticheat and automated txAdmin restarts are not implemented in this beta. Webhook delivery is best effort. Test each enabled module before deploying to production.</p></article><footer>SINISTER DEVELOPMENT <span>Built by Sinister. Powered by Innovation.</span></footer></main><aside id="toc"><h3>ON THIS PAGE</h3><div id="toclinks"></div></aside></div></body></html>
