@@ -1,6 +1,6 @@
 # Sinister Development Documentation
 
-Official documentation for Sin-Moonshine and Sin-Core.
+Official documentation for Sin-Moonshine and Sin-Admin.
 
 Website: https://sinisteronedev.github.io/sinister-docs/
 
